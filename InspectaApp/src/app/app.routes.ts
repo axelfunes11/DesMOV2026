@@ -5,6 +5,7 @@ export const routes: Routes = [
   { path: '', redirectTo: 'inspecciones', pathMatch: 'full' },
   { path: 'login', loadComponent: () => import('./pages/login/login.page').then(m => m.LoginPage) },
   { path: 'inspecciones', canActivate: [authGuard], loadComponent: () => import('./pages/inspecciones/inspecciones.page').then(m => m.InspeccionesPage) },
+  { path: 'inspecciones/nueva', canActivate: [authGuard], loadComponent: () => import('./pages/nueva-inspeccion/nueva-inspeccion.page').then(m => m.NuevaInspeccionPage) },
   { path: 'perfil', canActivate: [authGuard], loadComponent: () => import('./pages/perfil/perfil.page').then(m => m.PerfilPage) },
   { path: 'home', redirectTo: 'inspecciones', pathMatch: 'full' },
   { path: '**', redirectTo: 'inspecciones' },

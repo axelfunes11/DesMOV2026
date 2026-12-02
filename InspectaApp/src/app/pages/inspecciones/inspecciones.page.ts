@@ -1,13 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { IonButton, IonButtons, IonCard, IonCardContent, IonContent, IonHeader, IonLoading, IonTitle, IonToast, IonToolbar, NavController } from '@ionic/angular';
+import { IonButton, IonButtons, IonCard, IonCardContent, IonContent, IonFab, IonFabButton, IonHeader, IonLoading, IonTitle, IonToast, IonToolbar, NavController } from '@ionic/angular';
 import { InspectorProfile } from '../../core/models/auth.model';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-inspecciones',
   standalone: true,
-  imports: [IonButton, IonButtons, IonCard, IonCardContent, IonContent, IonHeader, IonLoading, IonTitle, IonToast, IonToolbar],
+  imports: [IonButton, IonButtons, IonCard, IonCardContent, IonContent, IonFab, IonFabButton, IonHeader, IonLoading, IonTitle, IonToast, IonToolbar],
   templateUrl: './inspecciones.page.html',
   styleUrls: ['./inspecciones.page.scss'],
 })
@@ -34,6 +34,10 @@ export class InspeccionesPage {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  async newInspection(): Promise<void> {
+    await this.nav.navigateForward('/inspecciones/nueva');
   }
 
   async openProfile(): Promise<void> {

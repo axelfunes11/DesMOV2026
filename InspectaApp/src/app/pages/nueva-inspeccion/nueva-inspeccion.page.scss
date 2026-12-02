@@ -1,0 +1,12 @@
+ion-content { --background: #edf5f4; }
+.container { max-width: 640px; margin: auto; padding-bottom: 20px; color: #183b3d; }
+.eyebrow { color: #175e63; font-size: .75rem; letter-spacing: .1em; font-weight: 700; }
+h1 { font-size: 1.6rem; font-weight: 700; }
+.intro { font-size: .88rem; color: #52666a; }
+ion-card { margin: 16px 0; border-radius: 16px; --background: #fff; --color: #183b3d; }
+h2 { font-size: 1rem; font-weight: 700; margin: 0 0 16px; color: #175e63; }
+ion-input, ion-select, ion-textarea { margin: 14px 0 4px; --color: #183b3d; }
+ion-datetime { margin: 8px auto; --background: #f8fbfb; --ion-text-color: #183b3d; width: 100%; }
+.label { font-weight: 600; margin-top: 16px; }
+.choices { display: flex; flex-wrap: wrap; gap: 18px; padding: 8px 0; }
+.error { color: #b42318; font-size: .8rem; margin: 6px 0; }

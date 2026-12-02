@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/inspecciones"></ion-back-button></ion-buttons>
+    <ion-title>Nueva inspección</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <div class="container">
+    <p class="eyebrow">REGISTRO DE CAMPO</p>
+    <h1>Documenta tu inspección</h1>
+    <p class="intro">Completa la información del sitio y el resultado de la visita.</p>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <ion-card><ion-card-content>
+        <h2>01 · Información general</h2>
+        <ion-input label="Nombre del sitio o equipo" labelPlacement="stacked" fill="outline" formControlName="sitio" [maxlength]="60"></ion-input>
+        @if (invalid('sitio')) { <p class="error">Ingresa entre 5 y 60 caracteres.</p> }
+        <ion-select label="Tipo de inspección" labelPlacement="stacked" fill="outline" formControlName="tipoId" placeholder="Selecciona una categoría">
+          @for (type of types(); track type.id) { <ion-select-option [value]="type.id">{{ type.nombre }}</ion-select-option> }
+        </ion-select>
+        @if (invalid('tipoId')) { <p class="error">Selecciona un tipo de inspección.</p> }
+        @if (!busy() && types().length === 0) { <ion-button fill="outline" type="button" (click)="loadTypes()">Recargar categorías</ion-button> }
+        <p class="label">Fecha de inspección</p>
+        <ion-datetime presentation="date" locale="es-GT" formControlName="fecha" aria-label="Fecha de inspección"></ion-datetime>
+        @if (invalid('fecha')) {
+          <p class="error">{{ c.fecha.hasError('futureDate') ? 'La fecha no puede ser futura.' : 'Selecciona una fecha.' }}</p>
+        }
+      </ion-card-content></ion-card>
+      <ion-card><ion-card-content>
+        <h2>02 · Resultado</h2>
+        <ion-radio-group formControlName="estado" aria-label="Estado de inspección">
+          <div class="choices"><ion-radio value="Conforme">Conforme</ion-radio><ion-radio value="No conforme">No conforme</ion-radio></div>
+        </ion-radio-group>
+        @if (invalid('estado')) { <p class="error">Selecciona el estado.</p> }
+        @if (nonConforming) {
+          <ion-select label="Severidad" labelPlacement="stacked" fill="outline" formControlName="severidad" placeholder="Selecciona la severidad">
+            @for (severity of severities; track severity) { <ion-select-option [value]="severity">{{ severity }}</ion-select-option> }
+          </ion-select>
+          @if (invalid('severidad')) { <p class="error">La severidad es obligatoria.</p> }
+        }
+        <ion-textarea label="Observaciones" labelPlacement="stacked" fill="outline" formControlName="observaciones" [rows]="4" [maxlength]="5000"></ion-textarea>
+        @if (invalid('observaciones')) { <p class="error">{{ nonConforming ? 'Escribe entre 20 y 5000 caracteres.' : 'Máximo 5000 caracteres.' }}</p> }
+      </ion-card-content></ion-card>
+      <ion-card><ion-card-content>
+        <h2>03 · Seguimiento</h2>
+        <ion-toggle formControlName="requiereSeguimiento">Requiere seguimiento</ion-toggle>
+        @if (c.requiereSeguimiento.value) {
+          <p class="label">Fecha de seguimiento</p>
+          <ion-datetime presentation="date" locale="es-GT" formControlName="fechaSeguimiento" aria-label="Fecha de seguimiento"></ion-datetime>
+          @if (invalid('fechaSeguimiento')) { <p class="error">Selecciona una fecha de seguimiento.</p> }
+          @if (form.hasError('followUpOrder') && (c.fechaSeguimiento.dirty || c.fechaSeguimiento.touched || c.fecha.dirty || c.fecha.touched)) { <p class="error">El seguimiento debe ser posterior a la inspección.</p> }
+        }
+      </ion-card-content></ion-card>
+      <ion-card><ion-card-content>
+        <h2>04 · Evidencia fotográfica</h2>
+        <p>{{ c.fotografias.value.length }} de 3 fotografías · mínimo {{ minPhotos }}</p>
+        <p class="intro">La captura real se incorporará en la siguiente etapa. No es posible guardar sin evidencia.</p>
+      </ion-card-content></ion-card>
+      <ion-button expand="block" type="submit" [disabled]="form.invalid || busy() || types().length === 0">Guardar inspección</ion-button>
+    </form>
+  </div>
+  <ion-loading [isOpen]="busy()" message="Procesando..."></ion-loading>
+  <ion-toast [isOpen]="toastOpen()" [message]="message()" [color]="toastColor()" [duration]="3500" (didDismiss)="toastOpen.set(false)"></ion-toast>
+</ion-content>

@@ -16,12 +16,15 @@
         <p>{{ inspector.nombreCompleto }}</p>
         <p>{{ inspector.cargo || 'Inspector' }} · {{ inspector.zonaAsignada || 'Zona sin asignar' }}</p>
       }
-      <p class="note">Pantalla provisional: el listado de inspecciones se incorporará en la siguiente etapa.</p>
+      <p class="note">Usa el botón + para iniciar una inspección. El listado se incorporará después.</p>
       @if (!profile() && !busy()) {
         <ion-button fill="outline" (click)="ionViewWillEnter()">Reintentar</ion-button>
       }
     </ion-card-content>
   </ion-card>
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="newInspection()" [disabled]="busy()" aria-label="Nueva inspección"><span style="font-size: 32px">+</span></ion-fab-button>
+  </ion-fab>
   <ion-loading [isOpen]="busy()" message="Cargando perfil..."></ion-loading>
   <ion-toast [isOpen]="toastOpen()" [message]="message()" [duration]="3000"
     color="danger" (didDismiss)="toastOpen.set(false)"></ion-toast>
