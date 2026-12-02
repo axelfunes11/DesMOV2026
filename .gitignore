@@ -1,12 +1,17 @@
-node_modules/
-dist/
-.env
-*.log
-.vscode/
-.env.*
-**/local.properties
-**/.gradle/
-**/.idea/
-**/build/
-*.jks
+# InspectaApp
+InspectaApp/node_modules/
+InspectaApp/www/
+InspectaApp/.angular/
+InspectaApp/android/.idea/
+InspectaApp/android/.gradle/
+InspectaApp/android/local.properties
+
+# Seguridad
+*.apk
+*.aab
+*.pem
 *.keystore
+*.jks
+.env
+.env.*
+!.env.example
