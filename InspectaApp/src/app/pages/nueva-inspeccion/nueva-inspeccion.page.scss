@@ -10,3 +10,8 @@ ion-datetime { margin: 8px auto; --background: #f8fbfb; --ion-text-color: #183b3
 .label { font-weight: 600; margin-top: 16px; }
 .choices { display: flex; flex-wrap: wrap; gap: 18px; padding: 8px 0; }
 .error { color: #b42318; font-size: .8rem; margin: 6px 0; }
+
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; margin-top: 12px; }
+.photo-tile { min-width: 0; border: 1px solid #cfdfdf; border-radius: 10px; overflow: hidden; background: #f8fbfb; }
+.photo-tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.photo-tile ion-button { margin: 3px 0; }

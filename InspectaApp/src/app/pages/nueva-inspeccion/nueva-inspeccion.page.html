@@ -53,9 +53,24 @@
       <ion-card><ion-card-content>
         <h2>04 · Evidencia fotográfica</h2>
         <p>{{ c.fotografias.value.length }} de 3 fotografías · mínimo {{ minPhotos }}</p>
-        <p class="intro">La captura real se incorporará en la siguiente etapa. No es posible guardar sin evidencia.</p>
+        <p class="intro">Captura fotografías reales del sitio. Máximo 2 MB por imagen.</p>
+        <ion-button type="button" expand="block" fill="outline" (click)="capturePhoto()" [disabled]="busy() || capturing() || c.fotografias.value.length >= 3">
+          {{ capturing() ? 'Abriendo cámara...' : 'Tomar fotografía' }}
+        </ion-button>
+        <div class="photo-grid">
+          @for (photo of c.fotografias.value; track $index) {
+            <div class="photo-tile">
+              <img [src]="'data:image/jpeg;base64,' + photo" [alt]="'Evidencia ' + ($index + 1)">
+              <ion-button type="button" color="danger" fill="clear" size="small" expand="block" [disabled]="busy() || capturing()" (click)="removePhoto($index)">Eliminar</ion-button>
+            </div>
+          }
+        </div>
+        @if (form.hasError('evidenceCount') && (c.fotografias.dirty || c.fotografias.touched || c.severidad.dirty || c.severidad.touched)) {
+          <p class="error">Adjunta entre {{ minPhotos }} y 3 fotografías.</p>
+        }
+        @if (c.fotografias.value.length === 3) { <p class="intro">Límite de fotografías alcanzado. Elimina una para volver a capturarla.</p> }
       </ion-card-content></ion-card>
-      <ion-button expand="block" type="submit" [disabled]="form.invalid || busy() || types().length === 0">Guardar inspección</ion-button>
+      <ion-button expand="block" type="submit" [disabled]="form.invalid || busy() || capturing() || types().length === 0">Guardar inspección</ion-button>
     </form>
   </div>
   <ion-loading [isOpen]="busy()" message="Procesando..."></ion-loading>
