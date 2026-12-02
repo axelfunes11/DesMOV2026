@@ -1,5 +1,28 @@
-ion-card { border-radius: 18px; max-width: 680px; margin: 16px auto; }
-ion-card-content { padding: 24px; }
-.eyebrow { color: var(--ion-color-primary); font-weight: 700; font-size: 11px; letter-spacing: .12em; }
-h1 { font-size: 24px; font-weight: 700; margin: 12px 0; }
-.note { margin-top: 18px; }
+ion-content { --background: #edf5f4; }
+ion-title { font-size: clamp(13px, 3.6vw, 19px); }
+ion-toolbar ion-button { font-size: 12px; }
+.dashboard { max-width: 720px; margin: 0 auto; padding: 20px 14px 105px; color: #183b3d; }
+.intro { padding: 4px 6px 14px; }
+.eyebrow { color: #175e63; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; margin: 0 0 8px; }
+h1 { font-size: 27px; font-weight: 750; margin: 0 0 8px; }
+.intro p:not(.eyebrow), .count { color: #52666a; font-size: 13px; margin: 0; }
+ion-searchbar { --background: #fff; --color: #183b3d; --border-radius: 12px; --box-shadow: none; padding: 0 0 12px; }
+ion-segment { background: #deebea; border-radius: 10px; }
+ion-segment-button { --color: #52666a; --color-checked: #175e63; --indicator-color: #fff; min-width: 0; font-size: 11px; text-transform: none; letter-spacing: 0; }
+.count { padding: 17px 4px 4px; }
+.inspection-card { margin: 10px 0; border-radius: 15px; --background: #fff; --color: #183b3d; box-shadow: 0 3px 12px rgba(23,94,99,.08); }
+.inspection-card ion-card-content { padding: 12px; }
+.card-layout { display: flex; align-items: center; gap: 12px; }
+.thumbnail { width: 86px; height: 86px; flex: 0 0 86px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: #deebea; }
+.thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+.thumbnail span { text-align: center; padding: 5px; font-size: 11px; color: #52666a; }
+.card-info { min-width: 0; flex: 1; }
+.code { color: #175e63; font-weight: 700; font-size: 11px; }
+.card-info h2 { color: #183b3d; font-size: 16px; font-weight: 650; margin: 4px 0; overflow-wrap: anywhere; }
+.card-info p:not(.code) { color: #52666a; font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+.chips ion-chip { margin: 0; min-height: 25px; height: auto; font-size: 11px; }
+.empty { text-align: center; padding: 45px 12px; color: #52666a; }
+.empty h2 { font-size: 18px; color: #183b3d; }
+.empty p { font-size: 14px; }
+.plus { font-size: 32px; font-weight: 400; }

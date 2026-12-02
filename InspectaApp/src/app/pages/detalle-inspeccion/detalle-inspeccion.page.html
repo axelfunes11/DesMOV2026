@@ -1,0 +1,91 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/inspecciones" text="Volver"></ion-back-button></ion-buttons>
+    <ion-title>Detalle de inspección</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <main class="detail">
+    @if (item(); as record) {
+      <section class="intro">
+        <p class="eyebrow">REGISTRO DE CAMPO</p>
+        <h1>{{ record.sitio }}</h1>
+        <p class="code">{{ record.codigo }}</p>
+        <div class="chips">
+          <ion-chip [color]="record.estado === 'Conforme' ? 'success' : 'danger'">{{ record.estado }}</ion-chip>
+          @if (record.severidad) { <ion-chip [color]="record.severidad === 'Crítica' || record.severidad === 'Alta' ? 'danger' : record.severidad === 'Media' ? 'warning' : 'medium'">{{ record.severidad }}</ion-chip> }
+        </div>
+      </section>
+      <ion-card>
+        <ion-card-content>
+          <h2>01 · Información general</h2>
+          <dl>
+            <dt>Código de inspección</dt><dd>{{ record.codigo }}</dd>
+            <dt>Nombre del sitio o equipo</dt><dd>{{ record.sitio }}</dd>
+            <dt>Tipo de inspección</dt><dd>{{ record.tipo.nombre }}</dd>
+            <dt>Fecha de inspección</dt><dd>{{ formatDate(record.fecha) }}</dd>
+            <dt>Estado</dt><dd>{{ record.estado }}</dd>
+            <dt>Severidad</dt><dd>{{ record.severidad || 'No aplica' }}</dd>
+          </dl>
+        </ion-card-content>
+      </ion-card>
+      <ion-card>
+        <ion-card-content>
+          <h2>02 · Observaciones y seguimiento</h2>
+          <dl>
+            <dt>Observaciones</dt><dd class="observations">{{ record.observaciones || 'Sin observaciones.' }}</dd>
+            <dt>Requiere seguimiento</dt><dd>{{ record.requiereSeguimiento ? 'Sí' : 'No' }}</dd>
+            @if (record.requiereSeguimiento) { <dt>Fecha de seguimiento</dt><dd>{{ formatDate(record.fechaSeguimiento) }}</dd> }
+          </dl>
+        </ion-card-content>
+      </ion-card>
+      <ion-card>
+        <ion-card-content>
+          <h2>03 · Evidencia fotográfica</h2>
+          <p class="hint">{{ record.fotografias.length }} fotografías · Toca una imagen para ampliarla.</p>
+          <ion-grid class="gallery">
+            <ion-row>
+              @for (photo of record.fotografias; track photo.id; let i = $index) {
+                <ion-col size="6" size-md="4">
+                  @if (photos()[photo.id]; as url) {
+                    <button type="button" class="photo" (click)="openPhoto(url)" [attr.aria-label]="'Ampliar fotografía ' + (i + 1)">
+                      <img [src]="url" [alt]="'Fotografía de evidencia ' + (i + 1)" />
+                    </button>
+                  } @else {
+                    <div class="placeholder">{{ photoFailures()[photo.id] ? 'No se pudo cargar' : 'Cargando...' }}</div>
+                  }
+                </ion-col>
+              } @empty {
+                <ion-col size="12"><p class="hint">No hay fotografías disponibles.</p></ion-col>
+              }
+            </ion-row>
+          </ion-grid>
+        </ion-card-content>
+      </ion-card>
+      <ion-button expand="block" fill="outline" color="danger" [disabled]="deleting()" (click)="confirmOpen.set(true)">Eliminar inspección</ion-button>
+    } @else if (failed()) {
+      <section class="empty">
+        <h2>No se pudo cargar la inspección</h2>
+        <p>Verifica tu conexión a Internet.</p>
+        <ion-button (click)="load()">Reintentar</ion-button>
+      </section>
+    }
+  </main>
+  <ion-loading [isOpen]="busy() || deleting()" [message]="deleting() ? 'Eliminando inspección...' : 'Cargando inspección...'"></ion-loading>
+  <ion-alert [isOpen]="confirmOpen()" header="Eliminar inspección" message="¿Deseas eliminar esta inspección y sus fotografías? Esta acción no se puede deshacer." [buttons]="deleteButtons" (didDismiss)="onDeleteDismiss($event)"></ion-alert>
+  <ion-modal [isOpen]="selectedPhoto() !== null" (didDismiss)="selectedPhoto.set(null)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>Evidencia fotográfica</ion-title>
+          <ion-buttons slot="end"><ion-button (click)="selectedPhoto.set(null)">Cerrar</ion-button></ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="photo-view">
+        @if (selectedPhoto(); as image) {
+          <div class="photo-full"><img [src]="image" alt="Fotografía de evidencia ampliada" /></div>
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

@@ -1,0 +1,27 @@
+ion-content { --background: #edf5f4; }
+ion-title { font-size: clamp(14px, 4vw, 20px); }
+.detail { max-width: 720px; margin: 0 auto; padding: 22px 16px 36px; color: #183b3d; }
+.intro { padding: 4px 4px 12px; }
+.eyebrow { color: #175e63; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; margin: 0 0 8px; }
+h1 { font-size: 26px; font-weight: 750; margin: 0 0 8px; overflow-wrap: anywhere; }
+.code { color: #175e63; font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips ion-chip { margin: 3px 0; }
+ion-card { --background: #fff; --color: #183b3d; margin: 12px 0; border-radius: 15px; box-shadow: 0 3px 12px rgba(23,94,99,.08); }
+ion-card-content { padding: 17px; }
+h2 { color: #175e63; font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+dl { margin: 0; display: grid; gap: 4px; }
+dt { color: #52666a; font-size: 12px; font-weight: 600; }
+dd { color: #183b3d; font-size: 15px; margin: 0 0 10px; overflow-wrap: anywhere; }
+dd:last-child { margin-bottom: 0; }
+.observations { white-space: pre-wrap; }
+.hint { color: #52666a; font-size: 13px; }
+.gallery { padding: 8px 0 0; }
+.photo, .placeholder { width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #deebea; display: grid; place-items: center; }
+.photo { border: 0; padding: 0; cursor: pointer; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.placeholder { text-align: center; padding: 8px; color: #52666a; font-size: 12px; }
+.photo-view { --background: #101b1c; }
+.photo-full { min-height: 100%; display: grid; place-items: center; padding: 8px; }
+.photo-full img { display: block; max-width: 100%; max-height: 80vh; object-fit: contain; }
+.empty { text-align: center; padding: 48px 12px; }

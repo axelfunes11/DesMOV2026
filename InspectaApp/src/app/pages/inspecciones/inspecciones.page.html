@@ -7,25 +7,67 @@
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
-<ion-content class="ion-padding">
-  <ion-card>
-    <ion-card-content>
-      <p class="eyebrow">SESIÓN AUTENTICADA</p>
-      <h1>Bienvenido a InspectaApp</h1>
-      @if (profile(); as inspector) {
-        <p>{{ inspector.nombreCompleto }}</p>
-        <p>{{ inspector.cargo || 'Inspector' }} · {{ inspector.zonaAsignada || 'Zona sin asignar' }}</p>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content pullingText="Desliza para actualizar" refreshingText="Actualizando..."></ion-refresher-content>
+  </ion-refresher>
+  <main class="dashboard">
+    <section class="intro">
+      <p class="eyebrow">GESTIÓN DE CAMPO</p>
+      <h1>Mis inspecciones</h1>
+      <p>Consulta y organiza la evidencia de tus visitas.</p>
+    </section>
+    <ion-searchbar placeholder="Buscar por sitio o código" [value]="search()" (ionInput)="search.set($event.detail.value ?? '')" [debounce]="150"></ion-searchbar>
+    <ion-segment [value]="filter()" (ionChange)="changeFilter($event.detail.value)">
+      <ion-segment-button value="Todas"><ion-label>Todas</ion-label></ion-segment-button>
+      <ion-segment-button value="Conforme"><ion-label>Conformes</ion-label></ion-segment-button>
+      <ion-segment-button value="No conforme"><ion-label>No conformes</ion-label></ion-segment-button>
+    </ion-segment>
+    @if (failed()) {
+      <section class="empty">
+        <h2>No se pudo cargar el listado</h2>
+        <p>Comprueba tu conexión a Internet.</p>
+        <ion-button fill="outline" (click)="load()">Reintentar</ion-button>
+      </section>
+    } @else if (!busy()) {
+      <p class="count">{{ visibleItems().length }} {{ visibleItems().length === 1 ? 'inspección' : 'inspecciones' }}</p>
+      @for (item of visibleItems(); track item.id) {
+        <ion-card class="inspection-card" [button]="true" (click)="openDetail(item.id)" [attr.aria-label]="'Ver detalle de ' + item.codigo">
+          <ion-card-content>
+            <div class="card-layout">
+              <div class="thumbnail">
+                @if (thumbnails()[item.id]; as url) {
+                  <img [src]="url" [alt]="'Evidencia de ' + item.sitio" />
+                } @else {
+                  <span>{{ photoFailures()[item.id] ? 'Sin imagen' : 'Cargando foto...' }}</span>
+                }
+              </div>
+              <div class="card-info">
+                <p class="code">{{ item.codigo }}</p>
+                <h2>{{ item.sitio }}</h2>
+                <p>{{ item.tipo.nombre }} · {{ formatDate(item.fecha) }}</p>
+                <div class="chips">
+                  <ion-chip [color]="item.estado === 'Conforme' ? 'success' : 'danger'">{{ item.estado }}</ion-chip>
+                  @if (item.estado === 'No conforme' && item.severidad) {
+                    <ion-chip [color]="severityColor(item.severidad)">{{ item.severidad }}</ion-chip>
+                  }
+                </div>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      } @empty {
+        <section class="empty">
+          <h2>{{ search() || filter() !== 'Todas' ? 'Sin coincidencias' : 'Todavía no hay inspecciones' }}</h2>
+          <p>{{ search() || filter() !== 'Todas' ? 'Prueba otro filtro o búsqueda.' : 'Registra tu primera inspección con el botón +.' }}</p>
+        </section>
       }
-      <p class="note">Usa el botón + para iniciar una inspección. El listado se incorporará después.</p>
-      @if (!profile() && !busy()) {
-        <ion-button fill="outline" (click)="ionViewWillEnter()">Reintentar</ion-button>
-      }
-    </ion-card-content>
-  </ion-card>
+    }
+  </main>
   <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-    <ion-fab-button (click)="newInspection()" [disabled]="busy()" aria-label="Nueva inspección"><span style="font-size: 32px">+</span></ion-fab-button>
+    <ion-fab-button (click)="newInspection()" [disabled]="busy()" aria-label="Nueva inspección"><span class="plus">+</span></ion-fab-button>
   </ion-fab>
-  <ion-loading [isOpen]="busy()" message="Cargando perfil..."></ion-loading>
-  <ion-toast [isOpen]="toastOpen()" [message]="message()" [duration]="3000"
-    color="danger" (didDismiss)="toastOpen.set(false)"></ion-toast>
+  <ion-loading [isOpen]="busy()" message="Cargando inspecciones..."></ion-loading>
+  <ion-toast [isOpen]="toastOpen()" [message]="message()" [duration]="3000" color="danger" (didDismiss)="toastOpen.set(false)"></ion-toast>
 </ion-content>
