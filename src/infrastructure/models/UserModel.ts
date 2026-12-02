@@ -39,6 +39,10 @@ interface UserAttributes {
     profilePhotoData?: Buffer | null;
 
     role: UserRole;
+    inspectionFullName?: string | null;
+    cargo?: string | null;
+    zonaAsignada?: string | null;
+    inspectionSequence?: number;
 
     createdAt?: Date;
 
@@ -94,6 +98,10 @@ class UserModel
     public profilePhotoData!: Buffer | null;
 
     public role!: UserRole;
+    declare inspectionFullName: string | null;
+    declare cargo: string | null;
+    declare zonaAsignada: string | null;
+    declare inspectionSequence: number;
 
     public readonly createdAt!: Date;
 
@@ -233,6 +241,10 @@ UserModel.init(
         },
 
 
+        inspectionFullName: { type: DataTypes.STRING(100), allowNull: true },
+        cargo: { type: DataTypes.STRING(100), allowNull: true },
+        zonaAsignada: { type: DataTypes.STRING(100), allowNull: true },
+        inspectionSequence: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
         role: {
 
             type:

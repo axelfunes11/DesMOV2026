@@ -1,5 +1,11 @@
 import UserModel from "./UserModel";
-
-export {
-    UserModel
-};
+import InspectionTypeModel from "./InspectionTypeModel";
+import InspectionModel from "./InspectionModel";
+import PhotoModel from "./PhotoModel";
+UserModel.hasMany(InspectionModel, { foreignKey: "userId", as: "inspecciones", onDelete: "CASCADE" });
+InspectionModel.belongsTo(UserModel, { foreignKey: "userId", as: "usuario" });
+InspectionTypeModel.hasMany(InspectionModel, { foreignKey: "tipoId", as: "inspecciones" });
+InspectionModel.belongsTo(InspectionTypeModel, { foreignKey: "tipoId", as: "tipo" });
+InspectionModel.hasMany(PhotoModel, { foreignKey: "inspectionId", as: "fotografias", onDelete: "CASCADE" });
+PhotoModel.belongsTo(InspectionModel, { foreignKey: "inspectionId", as: "inspeccion" });
+export { UserModel, InspectionTypeModel, InspectionModel, PhotoModel };

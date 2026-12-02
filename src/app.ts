@@ -8,6 +8,7 @@ import censusRoutes from "./interfaces/routes/CensusRoutes";
 import LocationRoutes from "./interfaces/routes/LocationRoutes";
 import AdminRoutes from "./interfaces/routes/AdminRoutes";
 import FaceRoutes from "./interfaces/routes/FaceRoutes";
+import InspectionRoutes from "./interfaces/routes/InspectionRoutes";
 
 import {
     createResponse
@@ -97,5 +98,7 @@ app.use(
     "/api/v1/face",
     FaceRoutes
 );
+
+app.use("/api/v1", InspectionRoutes);
 
 export default app;
