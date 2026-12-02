@@ -1,0 +1,15 @@
+ion-content { --background: #edf5f4; }
+.login-shell { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 38px 20px; color: #183b3d; }
+.brand-mark { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 20px; background: #175e63; color: white; font-size: 40px; font-weight: 700; }
+.eyebrow { margin: 20px 0 5px; color: #175e63; letter-spacing: .14em; font-size: 10px; font-weight: 700; text-align: center; }
+h1 { font-size: 34px; font-weight: 800; margin: 0; letter-spacing: -.04em; }
+.subtitle { color: #4a6668; font-size: 14px; text-align: center; margin: 8px 0 26px; }
+.login-card { width: 100%; max-width: 420px; margin: 0; border-radius: 20px; background: white; color: #183b3d; box-shadow: 0 12px 36px #175e6315; }
+ion-card-content { padding: 25px; }
+h2 { font-size: 23px; font-weight: 700; margin: 0 0 5px; }
+.intro { color: #52666a; margin: 0 0 25px; }
+ion-input { --color: #183b3d; --border-color: #b7cbcc; --border-radius: 12px; }
+.password { margin-top: 16px; }
+.field-error { color: #b42318; font-size: 12px; margin: 5px 0 0; }
+.submit { --border-radius: 12px; min-height: 48px; margin: 24px 0 0; text-transform: none; font-weight: 600; }
+.footer { color: #52666a; font-size: 12px; text-align: center; margin-top: 24px; }

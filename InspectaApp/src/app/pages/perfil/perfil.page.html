@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/inspecciones"></ion-back-button></ion-buttons>
+    <ion-title>Mi perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="profile-content">
+  <main class="profile-shell">
+    @if (profile(); as inspector) {
+      <header class="profile-heading">
+        <div class="avatar" aria-hidden="true">{{ (inspector.nombreCompleto || 'I').charAt(0).toUpperCase() }}</div>
+        <h1>Perfil del inspector</h1>
+        <p>{{ inspector.email }}</p>
+        <p class="carnet">Carné · {{ inspector.carnet }}</p>
+      </header>
+      <ion-card>
+        <ion-card-content>
+          <h2>Información personal</h2>
+          <p class="intro">Actualiza tus datos de trabajo.</p>
+          <form #profileForm="ngForm" (ngSubmit)="save(profileForm)" novalidate>
+            <ion-input label="Nombre completo" labelPlacement="stacked" fill="outline" type="text"
+              name="nombreCompleto" [(ngModel)]="data.nombreCompleto" #nombre="ngModel"
+              required minlength="3" maxlength="100" [disabled]="busy()"></ion-input>
+            @if ((nombre.touched || nombre.dirty) && (nombre.invalid || data.nombreCompleto.trim().length < 3)) {
+              <p class="field-error">Nombre completo: ingresa entre 3 y 100 caracteres.</p>
+            }
+            <ion-input label="Teléfono" labelPlacement="stacked" fill="outline" type="tel"
+              name="telefono" [(ngModel)]="data.telefono" #tel="ngModel"
+              required minlength="7" maxlength="30" [disabled]="busy()"></ion-input>
+            @if ((tel.touched || tel.dirty) && (tel.invalid || data.telefono.trim().length < 7)) {
+              <p class="field-error">Teléfono: ingresa entre 7 y 30 caracteres.</p>
+            }
+            <ion-input label="Cargo" labelPlacement="stacked" fill="outline" type="text"
+              name="cargo" [(ngModel)]="data.cargo" #puesto="ngModel"
+              required minlength="2" maxlength="100" [disabled]="busy()"></ion-input>
+            @if ((puesto.touched || puesto.dirty) && (puesto.invalid || data.cargo.trim().length < 2)) {
+              <p class="field-error">Cargo: ingresa entre 2 y 100 caracteres.</p>
+            }
+            <ion-input label="Zona asignada" labelPlacement="stacked" fill="outline" type="text"
+              name="zonaAsignada" [(ngModel)]="data.zonaAsignada" #zona="ngModel"
+              required minlength="2" maxlength="100" [disabled]="busy()"></ion-input>
+            @if ((zona.touched || zona.dirty) && (zona.invalid || data.zonaAsignada.trim().length < 2)) {
+              <p class="field-error">Zona asignada: ingresa entre 2 y 100 caracteres.</p>
+            }
+            <ion-button expand="block" type="submit" [disabled]="profileForm.invalid || !validData || busy()">
+              Guardar cambios
+            </ion-button>
+          </form>
+        </ion-card-content>
+      </ion-card>
+    } @else if (!busy()) {
+      <ion-card><ion-card-content>
+        <p>No se pudo obtener tu perfil.</p>
+        <ion-button expand="block" fill="outline" (click)="ionViewWillEnter()">Reintentar</ion-button>
+      </ion-card-content></ion-card>
+    }
+  </main>
+  <ion-loading [isOpen]="busy()" [message]="saving() ? 'Guardando cambios...' : 'Cargando perfil...'"></ion-loading>
+  <ion-toast [isOpen]="toastOpen()" [message]="message()" [color]="toastColor()"
+    [duration]="3500" (didDismiss)="toastOpen.set(false)"></ion-toast>
+</ion-content>

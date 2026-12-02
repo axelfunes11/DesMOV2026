@@ -1,0 +1,37 @@
+<ion-content class="login-content">
+  <main class="login-shell">
+    <div class="brand-mark" aria-hidden="true">✓</div>
+    <p class="eyebrow">GESTIÓN DE INSPECCIONES</p>
+    <h1>InspectaApp</h1>
+    <p class="subtitle">Registra, verifica y documenta en campo.</p>
+    <ion-card class="login-card">
+      <ion-card-content>
+        <h2>Iniciar sesión</h2>
+        <p class="intro">Ingresa con tu cuenta de inspector.</p>
+        <form #loginForm="ngForm" (ngSubmit)="login(loginForm)" novalidate>
+          <ion-input label="Correo electrónico" labelPlacement="stacked" fill="outline"
+            type="email" name="email" [(ngModel)]="email" #correo="ngModel"
+            required email autocomplete="email" placeholder="correo@ejemplo.com">
+          </ion-input>
+          @if (correo.invalid && (correo.touched || correo.dirty)) {
+            <p class="field-error">{{ correo.errors?.['required'] ? 'El correo es obligatorio.' : 'Ingresa un correo válido.' }}</p>
+          }
+          <ion-input class="password" label="Contraseña" labelPlacement="stacked" fill="outline"
+            type="password" name="password" [(ngModel)]="password" #clave="ngModel"
+            required autocomplete="current-password" placeholder="Tu contraseña">
+          </ion-input>
+          @if (clave.invalid && (clave.touched || clave.dirty)) {
+            <p class="field-error">La contraseña es obligatoria.</p>
+          }
+          <ion-button class="submit" expand="block" type="submit" [disabled]="loginForm.invalid || busy()">
+            Ingresar
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+    <p class="footer">Acceso exclusivo para inspectores autorizados</p>
+  </main>
+  <ion-loading [isOpen]="busy()" message="Verificando credenciales..."></ion-loading>
+  <ion-toast [isOpen]="toastOpen()" [message]="message()" color="danger"
+    [duration]="3500" (didDismiss)="toastOpen.set(false)"></ion-toast>
+</ion-content>

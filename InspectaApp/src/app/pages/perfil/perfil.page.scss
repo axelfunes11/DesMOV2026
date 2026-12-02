@@ -1,0 +1,14 @@
+ion-content { --background: var(--ion-background-color, #edf5f4); }
+.profile-shell { max-width: 640px; margin: 0 auto; padding: 22px 16px; }
+.profile-heading { text-align: center; padding: 8px 0 16px; }
+.avatar { display: grid; place-items: center; margin: 0 auto 14px; width: 72px; height: 72px; border-radius: 50%; background: var(--ion-color-primary); color: var(--ion-color-primary-contrast); font-size: 32px; font-weight: 700; }
+h1 { font-size: 23px; font-weight: 700; margin: 0 0 8px; }
+.profile-heading p { margin: 5px 0; overflow-wrap: anywhere; }
+.carnet { color: var(--ion-color-primary); font-weight: 600; }
+ion-card { border-radius: 18px; margin: 0; }
+ion-card-content { padding: 22px; }
+h2 { font-size: 20px; font-weight: 700; }
+.intro { margin: 6px 0 20px; }
+ion-input { margin-top: 16px; --border-radius: 10px; }
+.field-error { color: var(--ion-color-danger); font-size: 12px; margin: 5px 0 0; }
+ion-button { margin-top: 24px; --border-radius: 10px; }
